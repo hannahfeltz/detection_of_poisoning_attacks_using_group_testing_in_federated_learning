@@ -1,0 +1,24 @@
+{
+    "epochs": 10,
+    "num_clients": 100,
+    "num_servers": 35,
+    "clients_per_server": 10,
+    "learning_rate": 0.01,
+    "train_batchsize": 10,
+    "test_batchsize": 10,
+    "federated_rounds": 10,
+    "theta": 0.25,
+    "method": "Zero_Backdoor",
+    "L": [
+        5,
+        6,
+        7,
+        8
+    ],
+    "data_disjunct": true,
+    "num_samples": null,
+    "last_round_repeat": false,
+    "last_round_repeat_number": null,
+    "identifier_full": "4fc4b17a0c09a78e8df2b1bba76184c4bc3956c570bcc2a3026ba333e26521e9",
+    "identifier": "4fc4b17a0c09a78e"
+}
