@@ -61,6 +61,7 @@ def plot_10_runs(df):
         plt.xlabel("Accuracy")
         plt.ylabel("Difference")
         # threshold: 60th percentile + 0.5 * std of Difference
+        first_df = df[df['Run'].isin(first_runs)]
         std_diff = df['Difference'].std()
         threshold_diff = df['Difference'].quantile(0.6) + 0.5 * std_diff
         ax = plt.gca()
@@ -71,8 +72,8 @@ def plot_10_runs(df):
         infected_patch = mpatches.Patch(color='red', label='Infected')
         thr_line = Line2D([0], [0], color='purple', linestyle='--', linewidth=1.5, label='Threshold')
         
-        infected_min_diff = df[df['Ground Truth'] == False]['Difference'].min()
-        healthy_max_diff  = df[df['Ground Truth'] == True]['Difference'].max()
+        infected_min_diff = first_df[first_df['Ground Truth'] == False]['Difference'].min()
+        healthy_max_diff  = first_df[first_df['Ground Truth'] == True]['Difference'].max()
 
         ax = plt.gca()
         ax.axhspan(
@@ -109,6 +110,7 @@ def plot_10_runs(df):
 
         # Show only the 70% quantile on Loss axis and a std deviation band around it
         ax = plt.gca()
+        first_df = df[df['Run'].isin(first_runs)]
         q70 = df['Loss'].quantile(0.7)
         std_loss = df['Loss'].std()
         thr_line = Line2D([0], [0], color='purple', linestyle='--', linewidth=1.5, label='Threshold')
@@ -118,8 +120,8 @@ def plot_10_runs(df):
         plt.xlabel("Loss")           
         plt.ylabel("Difference")
 
-        infected_max_loss = df[df['Ground Truth'] == False]['Loss'].max()
-        healthy_min_loss  = df[df['Ground Truth'] == True]['Loss'].min()
+        infected_max_loss = first_df[first_df['Ground Truth'] == False]['Loss'].max()
+        healthy_min_loss  = first_df[first_df['Ground Truth'] == True]['Loss'].min()
 
         ax = plt.gca()
 
@@ -534,6 +536,7 @@ if __name__ == "__main__":
 
     print(df_res)
 
+    #if all runs from one hash should be printed into one plot (can be crowded)
     #one_plot_all_run(df)
     plot_10_runs(df)
 
